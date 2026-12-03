@@ -1,14 +1,10 @@
 
 #import random
 import random
+from PIL import Image
 
 def main():
-    adj1= get_words_from("adjectives.txt")
-    adj2= get_words_from("adjectives.txt")
-    noun= get_words_from("nouns.txt")
-    item= get_words_from("items.txt")
-
-    print(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
+    create_fortune()
 # Will need a text/csv file with the words to be used in the sentence structure. 
 
 # Use the randrange method to fill the variables: adjective, species and attribute. With a corresponding example
@@ -41,7 +37,27 @@ def get_words_from(txt_file):
 
     return pick_random(word_list)
 # this uses the below function to pick from the finished list
+#Create functionality to mix up the sentence structure and have a randrange picker for it?
 
+def create_fortune():
+    """Creates an image with the generated sentence printed onto it
+    
+    :param sentence: The sentence to be printed onto the image
+    :type sentence: str
+    
+    :return: image file with printed wording
+    :rtype: str"""
+    #change str to image later
+    adj1= get_words_from("adjectives.txt")
+    adj2= get_words_from("adjectives.txt")
+    noun= get_words_from("nouns.txt")
+    item= get_words_from("items.txt")
+
+    fortune_sentence=(print(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}"))
+    return fortune_sentence
+    
+
+    
 def pick_random(words):
     return random.choice(words).strip()
 
