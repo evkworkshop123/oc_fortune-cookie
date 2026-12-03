@@ -40,7 +40,7 @@ def get_words_from(txt_file):
 
     return pick_random(word_list)
 # this uses the below function to pick from the finished list
-#Create functionality to mix up the sentence structure and have a randrange picker for it?
+
 
 def create_fortune():
     """Creates an image with the generated sentence printed onto it
@@ -58,14 +58,21 @@ def create_fortune():
     noun= get_words_from("nouns.txt")
     item= get_words_from("items.txt")
 
-    bg_img =Image.new('RGBA',size=(1280,720),
-                        color=(255,255,255,255))
+
+    #creates a white background
+    bg_img =Image.new('RGBA',size=(1280,360),
+                        color=(255,250,245,255))
     draw = ImageDraw.Draw(bg_img)
-    #Emma Sophia (2009) font courtesy of Jason Nolan - dafont.com
-    font = ImageFont.truetype("emmasophia.ttf", size = 15)
+    
+    #Emma Sophia(2009) font courtesy of Jason Nolan - dafont.com
+    font = ImageFont.truetype("emmasophia.ttf", size = 20)
+    #The sentence to be printed out
+        #Create functionality to mix up the sentence structure and have a randrange picker for it??
     fortune_sentence=(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
-    draw.text((50,50),(fortune_sentence), font = font, fill = (250,128,114,255))
+    #must add text to the middle of the screen
+    draw.text((200,bg_img.height//2),(fortune_sentence), font = font, fill = (255,128,114,255))
     bg_img.save("fortune.png")
+
     return bg_img.show()
     
 
