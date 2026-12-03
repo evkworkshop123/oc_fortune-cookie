@@ -1,7 +1,7 @@
 
 #import random
 import random
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 def main():
     create_fortune()
@@ -21,6 +21,9 @@ def a_or_an(word):
         return f"an {word}"
     else:
         return f"a {word}"
+
+def pick_random(words):
+    return random.choice(words).strip()
 
 def get_words_from(txt_file):
     """Reads a text file and returns a list of words from it
@@ -46,20 +49,25 @@ def create_fortune():
     :type sentence: str
     
     :return: image file with printed wording
-    :rtype: str"""
+    :rtype: PIL.Image.Image"""
     #change str to image later
+
+    #grabs words from respective files
     adj1= get_words_from("adjectives.txt")
     adj2= get_words_from("adjectives.txt")
     noun= get_words_from("nouns.txt")
     item= get_words_from("items.txt")
 
-    fortune_sentence=(print(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}"))
-    return fortune_sentence
+    bg_img =Image.new('RGBA',size=(1280,720),
+                        color=(255,255,255,255))
+    draw = ImageDraw.Draw(bg_img)
+    #Emma Sophia (2009) font courtesy of Jason Nolan - dafont.com
+    font = ImageFont.truetype("emmasophia.ttf", size = 15)
+    fortune_sentence=(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
+    draw.text((50,50),(fortune_sentence), font = font, fill = (250,128,114,255))
+    bg_img.save("fortune.png")
+    return bg_img.show()
     
-
-    
-def pick_random(words):
-    return random.choice(words).strip()
 
 # create and print a simple sentence like print(f"You will draw: An {Adjective} {Species} {Occupation/Attribute})
 if __name__ == "__main__":
