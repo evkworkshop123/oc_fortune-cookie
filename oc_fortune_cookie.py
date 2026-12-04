@@ -4,11 +4,12 @@ from PIL import Image, ImageDraw, ImageFont
 #Need to create a class that will house my button objects
 #Initialization Logic
 pygame.init()
-width = 500
-height = 500
+screen_width = 500
+screen_height = 500
 
-screen = pygame.display.set_mode([width,height])
-font = pygame.font.Font("emmasophia.ttf",30)
+screen = pygame.display.set_mode([screen_width,screen_height])
+font = pygame.font.Font("emmasophia.ttf",20)
+
 class Button:
     def __init__(self, text, x_pos, y_pos, enabled):
         self.text= text
@@ -20,12 +21,22 @@ class Button:
     
     def draw(self):
         button_text = font.render(self.text, True, 'white')
-        button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (150,25))
-        
+        button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (250,40))
+
         pygame.draw.rect(screen,(255,128,114,255), button_shape, 0, 5)
         pygame.draw.rect(screen, (255,255,255,255),button_shape, 2, 5)
         
         screen.blit(button_text,(self.x_pos, self.y_pos + 3))
+    
+    def check_click(self):
+        mouse_pos= pygame.mouse.getpos()
+        left_click= pygame.mouse.get_pressed()[0]
+        button_rect = pygame.rect.Rect((self.x_pos, self.y_pos),(250,40))
+        
+        if left_click and button_rect.collidepoint(mouse_pos) and self.enabled
+            return True
+        else:
+            return False
 
 #also need to create some kind of system for user inputting text to be placed into the text files
 def main():
@@ -39,13 +50,14 @@ def main():
     running = True
     
     while running:
-        screen.fill('white')
+        screen.fill((255,128,114))
         timer.tick(fps)
-        my_button = Button('Get a Fortune!', 10, 10, True)
+        my_button = Button('Get a Fortune!', 120, screen_height//2, True)
         
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+        pygame.display.flip()
 
     pygame.quit()
     #######create_fortune()
