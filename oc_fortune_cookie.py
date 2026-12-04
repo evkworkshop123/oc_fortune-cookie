@@ -4,7 +4,11 @@ from PIL import Image, ImageDraw, ImageFont
 #Need to create a class that will house my button objects
 #Initialization Logic
 pygame.init()
+width = 500
+height = 500
 
+screen = pygame.display.set_mode([width,height])
+font = pygame.font.Font("emmasophia.ttf",30)
 class Button:
     def __init__(self, text, x_pos, y_pos, enabled):
         self.text= text
@@ -17,24 +21,20 @@ class Button:
     def draw(self):
         button_text = font.render(self.text, True, 'white')
         button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (150,25))
-
-        pygame.draw.rect(screen, button_shape, 0, 5, color=(255,250,245,255))
-        pygame.draw.rect(screen, button_shape, 2, 5, color=(255,255,255,255))
+        
+        pygame.draw.rect(screen,(255,128,114,255), button_shape, 0, 5)
+        pygame.draw.rect(screen, (255,255,255,255),button_shape, 2, 5)
         
         screen.blit(button_text,(self.x_pos, self.y_pos + 3))
 
 #also need to create some kind of system for user inputting text to be placed into the text files
 def main():
     #GAME LOOP LOGIC
-    width = 500
-    height = 500
-        
-    screen = pygame.display.set_mode([width,height])
-        
+   
+    pygame.display.set_caption("Oc Fortune Cookie")
+    
     fps = 60
     timer = pygame.time.Clock()
-    font = pygame.font.Font("emmasophia.ttf",30)
-    pygame.display.set_caption("Oc Fortune Cookie")
 
     running = True
     
