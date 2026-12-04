@@ -1,10 +1,54 @@
-
-#import random
+import pygame
 import random
 from PIL import Image, ImageDraw, ImageFont
+#Need to create a class that will house my button objects
+#Initialization Logic
+pygame.init()
 
+class Button:
+    def __init__(self, text, x_pos, y_pos, enabled):
+        self.text= text
+        self.x_pos= x_pos
+        self.y_pos = y_pos
+        self.enabled = enabled
+
+        self.draw()
+    
+    def draw(self):
+        button_text = font.render(self.text, True, 'white')
+        button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (150,25))
+
+        pygame.draw.rect(screen, button_shape, 0, 5, color=(255,250,245,255))
+        pygame.draw.rect(screen, button_shape, 2, 5, color=(255,255,255,255))
+        
+        screen.blit(button_text,(self.x_pos, self.y_pos + 3))
+
+#also need to create some kind of system for user inputting text to be placed into the text files
 def main():
-    create_fortune()
+    #GAME LOOP LOGIC
+    width = 500
+    height = 500
+        
+    screen = pygame.display.set_mode([width,height])
+        
+    fps = 60
+    timer = pygame.time.Clock()
+    font = pygame.font.Font("emmasophia.ttf",30)
+    pygame.display.set_caption("Oc Fortune Cookie")
+
+    running = True
+    
+    while running:
+        screen.fill('white')
+        timer.tick(fps)
+        my_button = Button('Get a Fortune!', 10, 10, True)
+        
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+    pygame.quit()
+    #######create_fortune()
 # Will need a text/csv file with the words to be used in the sentence structure. 
 
 # Use the randrange method to fill the variables: adjective, species and attribute. With a corresponding example
@@ -41,7 +85,6 @@ def get_words_from(txt_file):
     return pick_random(word_list)
 # this uses the below function to pick from the finished list
 
-
 def create_fortune():
     """Creates an image with the generated sentence printed onto it
     
@@ -75,6 +118,10 @@ def create_fortune():
 
     return bg_img.show()
     
+#TODO: Create a pygame system that connects a button to create_fortune() logic such that when the user presses it, it activates.
+#Initialize Logic
+
+#Shut Down Logic
 
 # create and print a simple sentence like print(f"You will draw: An {Adjective} {Species} {Occupation/Attribute})
 if __name__ == "__main__":
