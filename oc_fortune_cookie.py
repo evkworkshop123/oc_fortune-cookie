@@ -24,11 +24,14 @@ class Button:
         button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (250,40))
 
         if self.check_click():
-            pygame.draw.rect(screen, (64, 224, 208),0,5)
+            color = (64,224,208)
+        elif button_shape.collidepoint(pygame.mouse.get_pos()):
+            color = (255,160,245)
         else:
-            pygame.draw.rect(screen, (100, 200, 200),0,5)
+            color = (255,128,114)
 
-        pygame.draw.rect(screen,(255,128,114,255), button_shape, 0, 5)
+
+        pygame.draw.rect(screen,(255,color,114,255), button_shape, 0, 5)
         pygame.draw.rect(screen, (255,255,255,255),button_shape, 2, 5)
         #1 TODO: add functionality to make the button color change depending on if the user has clicked/is hovering over it
         # And maybe a sound, if there's time
