@@ -1,5 +1,7 @@
 import pygame
 import random
+import os
+from datetime import datetime
 from PIL import Image, ImageDraw, ImageFont
 
 pygame.init()
@@ -110,6 +112,11 @@ def get_words_from(txt_file):
 
     return pick_random(word_list)
 
+def file_save(image):
+    filename = datetime.now().strftime("fortune_%Y%m%d_%H%M%S_%f.png")
+    os.makedirs("fortunes",exist_ok=True)
+    image.save(os.path.join("fortunes",filename))
+
 def create_fortune():
     """Creates an image with the generated sentence printed onto it
     
@@ -124,17 +131,18 @@ def create_fortune():
     noun= get_words_from("nouns.txt")
     item= get_words_from("items.txt")
 
-    bg_img =Image.new('RGBA',size=(1280,360),
+    fortune =Image.new('RGBA',size=(1280,360),
                         color=(255,250,245,255))
-    draw = ImageDraw.Draw(bg_img)
+    draw = ImageDraw.Draw(fortune)
     
     #Emma Sophia(2009) font courtesy of Jason Nolan - dafont.com
     font = ImageFont.truetype("emmasophia.ttf", size = 20)
 
     fortune_sentence=(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
-    draw.text((200,bg_img.height//2),(fortune_sentence), font = font, fill = (255,128,114,255))
-    bg_img.save("fortune.png")
+    draw.text((200,fortune.height//2),(fortune_sentence), font = font, fill = (255,128,114,255))
 
-    return bg_img.show()
+    file_save(fortune)
+
+    return fortune.show()
 if __name__ == "__main__":
     main()

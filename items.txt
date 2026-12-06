@@ -3,3 +3,54 @@ gun
 airplane
 ice cream
 friend
+keyboard
+staff
+bow
+boxing glove
+chair
+oil can
+car
+train
+bus
+shirt
+hoodie
+computer
+bottle
+horse
+lady
+dress
+penguin
+shoe
+toy
+house
+glove
+card
+orb
+hat
+eye
+hand
+talent
+video game
+paintbrush
+pencil
+oven
+pot
+food
+fishing rod
+crossbow
+katana
+morning star
+lance
+rifle
+sniper rifle
+grenade launcher
+suit of armor
+brass knuckle
+club
+dagger
+machine gun
+tank
+fighter jet
+flamethrower
+
+
