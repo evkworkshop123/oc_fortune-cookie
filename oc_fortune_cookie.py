@@ -10,7 +10,7 @@ screen_height = 500
 screen = pygame.display.set_mode([screen_width,screen_height])
 font = pygame.font.Font("emmasophia.ttf",20)
 title = pygame.image.load("title.png").convert_alpha()
-title = pygame.transform.scale(bg_img, (150,150))
+title = pygame.transform.scale(title, (200,200))
 
 class Button:
     def __init__(self, text, x_pos, y_pos, enabled):
@@ -67,7 +67,7 @@ def main():
         screen.fill((255,128,114))
         timer.tick(fps)
         my_button = Button('Get a Fortune!', 120, screen_height//2, True)
-        screen.blit(title,(0,0))
+        screen.blit(title,(150,30))
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
