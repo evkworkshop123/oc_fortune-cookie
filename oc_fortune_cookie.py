@@ -9,6 +9,8 @@ screen_height = 500
 
 screen = pygame.display.set_mode([screen_width,screen_height])
 font = pygame.font.Font("emmasophia.ttf",20)
+title = pygame.image.load("title.png").convert_alpha()
+title = pygame.transform.scale(bg_img, (150,150))
 
 class Button:
     def __init__(self, text, x_pos, y_pos, enabled):
@@ -31,7 +33,7 @@ class Button:
             color = (255,128,114)
 
 
-        pygame.draw.rect(screen,(255,color,114,255), button_shape, 0, 5)
+        pygame.draw.rect(screen,color, button_shape, 0, 5)
         pygame.draw.rect(screen, (255,255,255,255),button_shape, 2, 5)
         #1 TODO: add functionality to make the button color change depending on if the user has clicked/is hovering over it
         # And maybe a sound, if there's time
@@ -65,7 +67,8 @@ def main():
         screen.fill((255,128,114))
         timer.tick(fps)
         my_button = Button('Get a Fortune!', 120, screen_height//2, True)
-        
+        screen.blit(title,(0,0))
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -75,7 +78,6 @@ def main():
         pygame.display.flip()
 
     pygame.quit()
-    #######create_fortune()
 # Will need a text/csv file with the words to be used in the sentence structure. 
 
 # Use the randrange method to fill the variables: adjective, species and attribute. With a corresponding example
@@ -136,6 +138,7 @@ def create_fortune():
     
     #Emma Sophia(2009) font courtesy of Jason Nolan - dafont.com
     font = ImageFont.truetype("emmasophia.ttf", size = 20)
+
     #The sentence to be printed out
         #Create functionality to mix up the sentence structure and have a randrange picker for it??
     fortune_sentence=(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
