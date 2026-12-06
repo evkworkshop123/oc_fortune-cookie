@@ -23,6 +23,11 @@ class Button:
         button_text = font.render(self.text, True, 'white')
         button_shape = pygame.rect.Rect((self.x_pos,self.y_pos), (250,40))
 
+        if self.check_click():
+            pygame.draw.rect(screen, (64, 224, 208),0,5)
+        else:
+            pygame.draw.rect(screen, (100, 200, 200),0,5)
+
         pygame.draw.rect(screen,(255,128,114,255), button_shape, 0, 5)
         pygame.draw.rect(screen, (255,255,255,255),button_shape, 2, 5)
         #1 TODO: add functionality to make the button color change depending on if the user has clicked/is hovering over it
@@ -33,11 +38,11 @@ class Button:
     #3 TODO: Add flair with a drawn title, image background etc.
     
     def check_click(self):  
-        mouse_pos= pygame.mouse.getpos()
+        mouse_pos= pygame.mouse.get_pos()
         left_click= pygame.mouse.get_pressed()[0]
         button_rect = pygame.rect.Rect((self.x_pos, self.y_pos),(250,40))
         
-        if left_click and button_rect.collidepoint(mouse_pos) and self.enabled
+        if left_click and button_rect.collidepoint(mouse_pos) and self.enabled:
             return True
         else:
             return False
@@ -61,6 +66,9 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button ==1:
+                if my_button.check_click():
+                    create_fortune()
         pygame.display.flip()
 
     pygame.quit()
