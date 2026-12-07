@@ -52,5 +52,3 @@ machine gun
 tank
 fighter jet
 flamethrower
-
-

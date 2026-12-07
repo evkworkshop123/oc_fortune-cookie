@@ -139,7 +139,7 @@ def create_fortune():
     font = ImageFont.truetype("emmasophia.ttf", size = 20)
 
     fortune_sentence=(f"You will draw {a_or_an(adj1)} {noun} with {a_or_an(adj2)} {item}")
-    draw.text((200,fortune.height//2),(fortune_sentence), font = font, fill = (255,128,114,255))
+    draw.text((150,fortune.height//2),(fortune_sentence), font = font, fill = (255,128,114,255))
 
     file_save(fortune)
 
