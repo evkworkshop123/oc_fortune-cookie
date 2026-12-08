@@ -1,7 +1,7 @@
 # OC FORTUNE COOKIE
 
 ## Demo
-Demo Video: <URL>
+Demo Video: https://youtu.be/WU6pdQo-DUs
 
 ## GitHub Repository
 GitHub Repo: https://github.com/evkworkshop123/oc_fortune-cookie
